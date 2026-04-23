@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Arthurs Bossfight - Abgrund der Tiefsee</title>
+  <meta name="description" content="Hilf Arthur, dem mutigen Leuchtfisch, durch 5 Level Unterwasser-Abenteuer. Rette Sara aus den Fängen von Juri und Kay!" />
+  <meta name="theme-color" content="#062c43" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Arthur" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="icon" type="image/x-icon" href="icons/favicon.ico" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+
+  <meta property="og:title" content="Arthurs Bossfight" />
+  <meta property="og:description" content="Abgrund der Tiefsee - rette Sara!" />
+  <meta property="og:image" content="icons/icon-512.png" />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+  <!-- Animierter Unterwasser-Hintergrund -->
+  <div class="ocean-bg" aria-hidden="true">
+    <div class="ocean-layer ocean-layer-1"></div>
+    <div class="ocean-layer ocean-layer-2"></div>
+    <div class="ocean-layer ocean-layer-3"></div>
+    <div class="sunrays"></div>
+    <div class="bubbles" id="bubbles-container"></div>
+    <div class="particles" id="particles-container"></div>
+  </div>
+
+  <!-- Musik-Toggle -->
+  <button id="btn-music" class="music-toggle" aria-label="Musik an/aus" title="Musik an/aus">&#9835;</button>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="arthur-medallion">
+          <div class="medallion-glow"></div>
+          <img src="assets/arthur_real.jpg" alt="Arthur mit seinem Hund" class="medallion-photo" />
+          <div class="medallion-ring"></div>
+          <div class="medallion-caption">Der echte Arthur</div>
+          <div class="medallion-bubbles">
+            <span class="bub b1"></span>
+            <span class="bub b2"></span>
+            <span class="bub b3"></span>
+          </div>
+        </div>
+
+        <h1 class="title">Arthurs Bossfight</h1>
+        <p class="subtitle">Abgrund der Tiefsee</p>
+        <p class="tagline">5 Level. 2 Bosse. 1 Held. Rette Sara.</p>
+
+        <a href="play.html" class="play-btn" id="play-btn">
+          <span class="play-icon">▶</span>
+          <span>Jetzt spielen</span>
+        </a>
+
+        <div class="pwa-badge">
+          <span class="pwa-dot"></span>
+          <span>Installierbar als App</span>
+          <a href="#install" class="pwa-badge-link">So geht's →</a>
+        </div>
+
+        <div class="install-hint" id="install-hint" hidden>
+          <button id="btn-install" class="install-btn">
+            <span class="install-icon">⬇</span> Jetzt als App installieren
+          </button>
+        </div>
+
+        <a href="#story" class="scroll-hint" aria-label="Mehr erfahren">
+          <span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="story-section" id="story">
+      <div class="container">
+        <h2 class="section-title">Die Geschichte</h2>
+        <div class="story-card">
+          <p>
+            Im warmen Korallenriff leuchten Arthur und Sara jeden Abend gemeinsam in die Tiefe.
+            Bis Juri, der gefürchtete Killerfischhund, zuschnappt und Sara in die <strong>Fisch-Unterwelt</strong> verschleppt.
+          </p>
+          <p>
+            Arthur muss sich durch dunkle Gassen, eingestürzte Ruinen und glühende Anglerfisch-Schwärme kämpfen.
+            Kay, ein tintenfingriger Dieb, lauert ihm auf. Ein Vulkan erwacht. Und ganz oben am Himmel warten
+            zwei Riesen-Kraken: <strong>Alina</strong> und <strong>Leon</strong>.
+          </p>
+          <p class="story-final">Nur wer alle fünf Level besteht, rettet Sara - und bekommt vielleicht auch den Urlaub.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARAKTERE -->
+    <section class="chars-section">
+      <div class="container">
+        <h2 class="section-title">Die Charaktere</h2>
+        <div class="char-grid">
+          <!-- Arthur -->
+          <div class="char-card" style="--c:#ff7a1a;--ca:#a84a00;">
+            <svg class="char-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="gArthurBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffd9a5"/>
+                  <stop offset="0.45" stop-color="#ff9f43"/>
+                  <stop offset="1" stop-color="#a83e00"/>
+                </linearGradient>
+                <radialGradient id="gArthurBelly" cx="0.5" cy="0.2">
+                  <stop offset="0" stop-color="#fff4d9" stop-opacity="0.95"/>
+                  <stop offset="1" stop-color="#fff4d9" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="gArthurGlow" cx="0.5" cy="0.5">
+                  <stop offset="0" stop-color="#fffceb" stop-opacity="1"/>
+                  <stop offset="0.3" stop-color="#ffef88" stop-opacity="0.75"/>
+                  <stop offset="0.7" stop-color="#ffcb66" stop-opacity="0.25"/>
+                  <stop offset="1" stop-color="#ffcb66" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="gArthurEye" cx="0.3" cy="0.3">
+                  <stop offset="0" stop-color="#5db0e8"/>
+                  <stop offset="0.7" stop-color="#1a4e7a"/>
+                  <stop offset="1" stop-color="#0d2235"/>
+                </radialGradient>
+              </defs>
+              <!-- Umgebungs-Blasen -->
+              <circle cx="18" cy="32" r="2.2" fill="#4fc3f7" opacity="0.3"/>
+              <circle cx="22" cy="26" r="1.3" fill="#4fc3f7" opacity="0.4"/>
+              <circle cx="104" cy="38" r="1.8" fill="#4fc3f7" opacity="0.35"/>
+              <circle cx="100" cy="96" r="2.5" fill="#4fc3f7" opacity="0.25"/>
+              <circle cx="14" cy="88" r="1.5" fill="#4fc3f7" opacity="0.35"/>
+              <!-- Laternen-Heiligenschein -->
+              <circle cx="58" cy="22" r="28" fill="url(#gArthurGlow)"/>
+              <!-- Schwanzflosse hinten -->
+              <polygon points="92,66 116,44 107,56 116,66 107,76 116,88" fill="#e66a12" stroke="#7a2f00" stroke-width="1.8"/>
+              <line x1="100" y1="54" x2="112" y2="54" stroke="#7a2f00" stroke-width="0.7" opacity="0.55"/>
+              <line x1="100" y1="78" x2="112" y2="78" stroke="#7a2f00" stroke-width="0.7" opacity="0.55"/>
+              <line x1="100" y1="66" x2="108" y2="66" stroke="#7a2f00" stroke-width="0.5" opacity="0.35"/>
+              <!-- Koerperschatten -->
+              <ellipse cx="60" cy="92" rx="32" ry="4" fill="#000" opacity="0.2"/>
+              <!-- Koerper -->
+              <ellipse cx="60" cy="66" rx="34" ry="26" fill="url(#gArthurBody)" stroke="#7a2f00" stroke-width="2"/>
+              <!-- Heller Bauch -->
+              <path d="M36 70 Q60 98 84 70 Q76 90 60 91 Q44 90 36 70 Z" fill="url(#gArthurBelly)"/>
+              <!-- Schuppen-Andeutung -->
+              <g opacity="0.4" stroke="#7a2f00" stroke-width="0.5" fill="none">
+                <path d="M48 52 Q51 54 54 52"/>
+                <path d="M56 52 Q59 54 62 52"/>
+                <path d="M64 52 Q67 54 70 52"/>
+                <path d="M72 52 Q75 54 78 52"/>
+                <path d="M52 58 Q55 60 58 58"/>
+                <path d="M60 58 Q63 60 66 58"/>
+                <path d="M68 58 Q71 60 74 58"/>
+              </g>
+              <!-- Kiemen -->
+              <path d="M39 62 Q36 68 39 74" stroke="#7a2f00" stroke-width="1.1" fill="none" opacity="0.65"/>
+              <path d="M42 63 Q40 68 42 73" stroke="#7a2f00" stroke-width="0.8" fill="none" opacity="0.45"/>
+              <!-- Rueckenflosse -->
+              <path d="M44 46 Q52 30 60 42 Q68 30 76 46 Q68 48 60 46 Q52 48 44 46 Z" fill="#e66a12" stroke="#7a2f00" stroke-width="1.5"/>
+              <path d="M52 42 L52 46" stroke="#7a2f00" stroke-width="0.6" opacity="0.55"/>
+              <path d="M60 40 L60 46" stroke="#7a2f00" stroke-width="0.6" opacity="0.55"/>
+              <path d="M68 42 L68 46" stroke="#7a2f00" stroke-width="0.6" opacity="0.55"/>
+              <!-- Seitenflosse -->
+              <path d="M52 78 Q54 90 64 86 Q60 82 54 80 Z" fill="#e66a12" stroke="#7a2f00" stroke-width="1.3"/>
+              <path d="M56 82 L58 86" stroke="#7a2f00" stroke-width="0.5" opacity="0.45"/>
+              <!-- Auge -->
+              <ellipse cx="45" cy="60" rx="7.5" ry="8" fill="#fff"/>
+              <circle cx="44" cy="60" r="5" fill="url(#gArthurEye)"/>
+              <circle cx="43" cy="58.5" r="2.2" fill="#0d2235"/>
+              <circle cx="42.2" cy="57.8" r="1.4" fill="#fff"/>
+              <circle cx="46" cy="62.5" r="0.8" fill="#fff" opacity="0.8"/>
+              <!-- Augenbraue hochgezogen (mutig) -->
+              <path d="M40 50 Q45 47 50 51" stroke="#7a2f00" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <!-- Wangen -->
+              <ellipse cx="33" cy="73" rx="3.2" ry="2.2" fill="#ff5c8a" opacity="0.4"/>
+              <ellipse cx="78" cy="73" rx="3.2" ry="2.2" fill="#ff5c8a" opacity="0.4"/>
+              <!-- Laecheln mit Zaehnen -->
+              <path d="M37 74 Q48 84 58 74" stroke="#7a2f00" stroke-width="2" fill="#4a1800" stroke-linecap="round"/>
+              <rect x="44" y="76" width="1.5" height="3" fill="#fff"/>
+              <rect x="48" y="77" width="1.5" height="3" fill="#fff"/>
+              <rect x="52" y="77" width="1.5" height="3" fill="#fff"/>
+              <!-- Antenne gebogen -->
+              <path d="M60 44 C64 34 56 28 58 22" stroke="#7a2f00" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <!-- Laternen-Kugel -->
+              <circle cx="58" cy="20" r="9" fill="#ffef88"/>
+              <circle cx="58" cy="20" r="6" fill="#fff9c4"/>
+              <circle cx="58" cy="20" r="3" fill="#fff"/>
+              <circle cx="56.5" cy="18.5" r="1.5" fill="#fff"/>
+              <!-- Lichtstrahlen -->
+              <g opacity="0.55" stroke="#fff9c4" stroke-width="0.7" stroke-linecap="round">
+                <line x1="58" y1="3" x2="58" y2="8"/>
+                <line x1="45" y1="7" x2="48" y2="11"/>
+                <line x1="71" y1="7" x2="68" y2="11"/>
+                <line x1="38" y1="18" x2="44" y2="19"/>
+                <line x1="78" y1="18" x2="72" y2="19"/>
+              </g>
+              <!-- Schwebendes Herz (Sara) -->
+              <g transform="translate(96 58)" opacity="0.85">
+                <path d="M0 -4 C-4 -8 -10 -5 -10 -1 C-10 4 0 8 0 8 C0 8 10 4 10 -1 C10 -5 4 -8 0 -4 Z"
+                      fill="#ff5c8a" stroke="#a81f4a" stroke-width="1"/>
+                <circle cx="-3" cy="-2" r="1.3" fill="#fff" opacity="0.85"/>
+              </g>
+            </svg>
+            <h3>Arthur</h3>
+            <p>Mutiger Leuchtfisch. Will nur eines: Sara wiedersehen.</p>
+          </div>
+
+          <!-- Sara -->
+          <div class="char-card" style="--c:#ff9ec7;--ca:#b8357a;">
+            <svg class="char-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="gSaraBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffe0ee"/>
+                  <stop offset="0.45" stop-color="#ff9ec7"/>
+                  <stop offset="1" stop-color="#9a2264"/>
+                </linearGradient>
+                <radialGradient id="gSaraBelly" cx="0.5" cy="0.2">
+                  <stop offset="0" stop-color="#fff0f7" stop-opacity="0.95"/>
+                  <stop offset="1" stop-color="#fff0f7" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="gSaraFin" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ffb8d9"/>
+                  <stop offset="1" stop-color="#ff6ba8"/>
+                </linearGradient>
+                <radialGradient id="gSaraEye" cx="0.3" cy="0.3">
+                  <stop offset="0" stop-color="#ff9ec7"/>
+                  <stop offset="0.6" stop-color="#b8357a"/>
+                  <stop offset="1" stop-color="#4a0a2a"/>
+                </radialGradient>
+                <radialGradient id="gSaraJewel" cx="0.4" cy="0.4">
+                  <stop offset="0" stop-color="#fff"/>
+                  <stop offset="0.4" stop-color="#ffd6e8"/>
+                  <stop offset="1" stop-color="#ff6ba8"/>
+                </radialGradient>
+              </defs>
+              <!-- Schwebende Herzen -->
+              <g opacity="0.75">
+                <path d="M18 36 C16 33 12 35 12 38 C12 41 18 44 18 44 C18 44 24 41 24 38 C24 35 20 33 18 36 Z"
+                      fill="#ff9ec7" stroke="#b8357a" stroke-width="0.7"/>
+                <path d="M104 32 C103 30 100 31 100 33 C100 35 104 37 104 37 C104 37 108 35 108 33 C108 31 105 30 104 32 Z"
+                      fill="#ff9ec7" stroke="#b8357a" stroke-width="0.6" opacity="0.8"/>
+                <path d="M98 92 C97 90 94 91 94 93 C94 95 98 97 98 97 C98 97 102 95 102 93 C102 91 99 90 98 92 Z"
+                      fill="#ffc2de" stroke="#b8357a" stroke-width="0.5" opacity="0.7"/>
+              </g>
+              <!-- Sparkle Sterne -->
+              <g opacity="0.7" fill="#ffd6e8">
+                <path d="M22 90 L23 87 L24 90 L27 91 L24 92 L23 95 L22 92 L19 91 Z"/>
+                <path d="M96 20 L97 18 L98 20 L100 21 L98 22 L97 24 L96 22 L94 21 Z"/>
+              </g>
+              <!-- Korallenzweig hinten -->
+              <path d="M102 108 Q100 96 96 90 Q94 86 94 82 Q94 78 98 76" stroke="#d85a98" stroke-width="1.8" fill="none" opacity="0.55" stroke-linecap="round"/>
+              <circle cx="94" cy="82" r="1.6" fill="#ff9ec7" opacity="0.7"/>
+              <circle cx="98" cy="76" r="1.8" fill="#ff9ec7" opacity="0.7"/>
+              <!-- Fliessende Schwanzflosse -->
+              <path d="M88 66 Q108 52 114 50 Q108 60 110 66 Q108 72 114 82 Q108 80 88 66 Z"
+                    fill="url(#gSaraFin)" stroke="#7a1e55" stroke-width="1.5"/>
+              <path d="M96 56 Q104 52 110 53" stroke="#7a1e55" stroke-width="0.6" opacity="0.5" fill="none"/>
+              <path d="M96 76 Q104 78 110 77" stroke="#7a1e55" stroke-width="0.6" opacity="0.5" fill="none"/>
+              <!-- Koerper -->
+              <ellipse cx="58" cy="64" rx="32" ry="24" fill="url(#gSaraBody)" stroke="#7a1e55" stroke-width="2"/>
+              <!-- Heller Bauch -->
+              <path d="M34 68 Q58 94 82 68 Q76 88 58 89 Q40 88 34 68 Z" fill="url(#gSaraBelly)"/>
+              <!-- Herzmuster auf Koerper -->
+              <g opacity="0.55">
+                <path d="M68 62 C67 60 64 61 64 63 C64 65 68 67 68 67 C68 67 72 65 72 63 C72 61 69 60 68 62 Z"
+                      fill="#ff6ba8" stroke="#7a1e55" stroke-width="0.6"/>
+              </g>
+              <!-- Rueckenflosse -->
+              <path d="M36 46 Q46 32 56 40 Q60 36 64 42 Q66 50 62 52 Q54 54 40 52 Q36 52 36 46 Z"
+                    fill="url(#gSaraFin)" stroke="#7a1e55" stroke-width="1.5"/>
+              <!-- Seitenflosse fliessend -->
+              <path d="M48 74 Q42 86 54 88 Q54 82 50 76 Z" fill="url(#gSaraFin)" stroke="#7a1e55" stroke-width="1.2"/>
+              <!-- Kiemen -->
+              <path d="M42 62 Q39 66 42 72" stroke="#7a1e55" stroke-width="0.9" fill="none" opacity="0.55"/>
+              <!-- Perlenkette -->
+              <circle cx="42" cy="74" r="1.2" fill="#fff"/>
+              <circle cx="46" cy="77" r="1.2" fill="#fff"/>
+              <circle cx="51" cy="79" r="1.2" fill="#fff"/>
+              <circle cx="56" cy="80" r="1.3" fill="#ffd6e8" stroke="#b8357a" stroke-width="0.3"/>
+              <circle cx="61" cy="80" r="1.2" fill="#fff"/>
+              <circle cx="66" cy="79" r="1.2" fill="#fff"/>
+              <circle cx="71" cy="77" r="1.2" fill="#fff"/>
+              <!-- Edelstein auf Stirn -->
+              <path d="M52 40 L56 36 L60 40 L56 46 Z" fill="url(#gSaraJewel)" stroke="#b8357a" stroke-width="0.8"/>
+              <circle cx="55" cy="38" r="0.7" fill="#fff"/>
+              <!-- Wimpern -->
+              <path d="M45 55 L43 52" stroke="#7a1e55" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M49 54 L48 51" stroke="#7a1e55" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M53 55 L54 52" stroke="#7a1e55" stroke-width="1.3" stroke-linecap="round"/>
+              <!-- Auge -->
+              <ellipse cx="49" cy="60" rx="6.5" ry="7" fill="#fff"/>
+              <circle cx="48" cy="60" r="4.5" fill="url(#gSaraEye)"/>
+              <circle cx="47" cy="59" r="2" fill="#2a0a18"/>
+              <circle cx="46.2" cy="58.2" r="1.3" fill="#fff"/>
+              <circle cx="50" cy="62" r="0.7" fill="#fff" opacity="0.85"/>
+              <!-- Wangen -->
+              <ellipse cx="38" cy="72" rx="3.5" ry="2.3" fill="#ff5c8a" opacity="0.55"/>
+              <ellipse cx="74" cy="72" rx="3.5" ry="2.3" fill="#ff5c8a" opacity="0.55"/>
+              <!-- Sanftes Laecheln -->
+              <path d="M43 74 Q50 80 58 74" stroke="#7a1e55" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <!-- Funkel -->
+              <circle cx="76" cy="52" r="1.2" fill="#fff"/>
+              <circle cx="78" cy="54" r="0.6" fill="#fff" opacity="0.7"/>
+              <circle cx="30" cy="60" r="0.8" fill="#fff" opacity="0.7"/>
+            </svg>
+            <h3>Sara</h3>
+            <p>Arthurs beste Freundin. Entführt. Wartet. Glaubt an ihn.</p>
+          </div>
+
+          <!-- Juri -->
+          <div class="char-card" style="--c:#e53935;--ca:#2a1d1d;">
+            <svg class="char-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="gJuriBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#5a3028"/>
+                  <stop offset="0.45" stop-color="#3a1c18"/>
+                  <stop offset="1" stop-color="#0f0505"/>
+                </linearGradient>
+                <radialGradient id="gJuriBelly" cx="0.5" cy="0.2">
+                  <stop offset="0" stop-color="#6b4038" stop-opacity="0.7"/>
+                  <stop offset="1" stop-color="#6b4038" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="gJuriEye" cx="0.35" cy="0.35">
+                  <stop offset="0" stop-color="#ffb8b8"/>
+                  <stop offset="0.4" stop-color="#ff3030"/>
+                  <stop offset="1" stop-color="#8a0000"/>
+                </radialGradient>
+                <radialGradient id="gJuriAura" cx="0.5" cy="0.5">
+                  <stop offset="0" stop-color="#8a0000" stop-opacity="0.4"/>
+                  <stop offset="1" stop-color="#8a0000" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <!-- Boese Aura -->
+              <circle cx="60" cy="62" r="55" fill="url(#gJuriAura)"/>
+              <!-- Rauchschwaden hinten -->
+              <path d="M20 30 Q16 22 22 18 Q28 22 24 28" fill="#2a1d1d" opacity="0.45"/>
+              <path d="M100 26 Q104 18 98 14 Q92 18 96 24" fill="#2a1d1d" opacity="0.45"/>
+              <path d="M14 80 Q8 86 14 92 Q20 86 16 82" fill="#2a1d1d" opacity="0.35"/>
+              <!-- Boese rote Funken -->
+              <circle cx="16" cy="40" r="1.4" fill="#ff3030" opacity="0.75"/>
+              <circle cx="102" cy="88" r="1.2" fill="#ff3030" opacity="0.7"/>
+              <circle cx="22" cy="100" r="1" fill="#ff3030" opacity="0.6"/>
+              <!-- Schwanzflosse zackig -->
+              <polygon points="92,62 116,42 108,52 114,60 108,66 116,74 108,80 114,88 92,70"
+                       fill="url(#gJuriBody)" stroke="#0a0404" stroke-width="1.8"/>
+              <!-- Stachel auf Ruecken -->
+              <polygon points="42,44 45,30 48,42" fill="#1a0a0a" stroke="#0a0404" stroke-width="1"/>
+              <polygon points="50,38 54,24 58,38" fill="#1a0a0a" stroke="#0a0404" stroke-width="1"/>
+              <polygon points="60,38 64,26 68,40" fill="#1a0a0a" stroke="#0a0404" stroke-width="1"/>
+              <polygon points="70,40 74,30 78,44" fill="#1a0a0a" stroke="#0a0404" stroke-width="1"/>
+              <!-- Hundeohren spitz -->
+              <polygon points="38,48 28,24 44,44" fill="#2a1d1d" stroke="#0a0404" stroke-width="1.5"/>
+              <polygon points="34,38 30,30 38,40" fill="#5a3028" opacity="0.7"/>
+              <polygon points="82,48 92,24 76,44" fill="#2a1d1d" stroke="#0a0404" stroke-width="1.5"/>
+              <polygon points="86,38 90,30 82,40" fill="#5a3028" opacity="0.7"/>
+              <!-- Koerper -->
+              <path d="M28 62 Q34 42 60 44 Q86 42 92 62 Q86 84 60 86 Q34 84 28 62 Z"
+                    fill="url(#gJuriBody)" stroke="#0a0404" stroke-width="2"/>
+              <!-- Bauch -->
+              <path d="M36 68 Q60 84 84 68 Q80 80 60 82 Q40 80 36 68 Z" fill="url(#gJuriBelly)"/>
+              <!-- Kiemen -->
+              <path d="M42 60 Q39 66 42 72" stroke="#0a0404" stroke-width="1.1" fill="none" opacity="0.6"/>
+              <path d="M46 60 Q44 66 46 72" stroke="#0a0404" stroke-width="0.8" fill="none" opacity="0.5"/>
+              <!-- Narbe ueber Auge -->
+              <path d="M44 48 L52 62" stroke="#8a3030" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M46 52 L48 56" stroke="#ff6b6b" stroke-width="0.7" stroke-linecap="round" opacity="0.7"/>
+              <!-- Gluehendes Auge -->
+              <circle cx="48" cy="58" r="7" fill="#000"/>
+              <circle cx="48" cy="58" r="5.5" fill="url(#gJuriEye)"/>
+              <ellipse cx="48" cy="58" rx="1.2" ry="4" fill="#000"/>
+              <circle cx="46" cy="56" r="1" fill="#fff" opacity="0.9"/>
+              <!-- Rote Aura ums Auge -->
+              <circle cx="48" cy="58" r="9" fill="none" stroke="#ff3030" stroke-width="0.8" opacity="0.5"/>
+              <!-- Schnauze -->
+              <path d="M30 66 Q24 72 28 78 Q34 76 40 72" fill="#2a1d1d" stroke="#0a0404" stroke-width="1.5"/>
+              <!-- Nase -->
+              <ellipse cx="27" cy="70" rx="2.5" ry="2" fill="#000"/>
+              <circle cx="26" cy="69" r="0.6" fill="#5a3028"/>
+              <!-- Geoeffnete Schnauze + Zaehne -->
+              <path d="M32 76 Q42 84 56 80 Q56 78 52 77 Q42 80 32 76 Z" fill="#1a0a0a" stroke="#0a0404" stroke-width="1.2"/>
+              <!-- Zaehne oben -->
+              <polygon points="36,77 38,82 40,77" fill="#fff"/>
+              <polygon points="42,78 44,83 46,78" fill="#fff"/>
+              <polygon points="48,78 50,82 52,78" fill="#fff"/>
+              <!-- Zaehne unten -->
+              <polygon points="38,82 40,78 42,82" fill="#fff" opacity="0.85"/>
+              <polygon points="46,82 48,78 50,82" fill="#fff" opacity="0.85"/>
+              <!-- Halsband mit Spikes -->
+              <path d="M40 82 Q60 92 80 82" stroke="#3a2020" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <polygon points="48,86 50,92 52,86" fill="#8ea1b5" stroke="#0a0404" stroke-width="0.8"/>
+              <polygon points="58,87 60,93 62,87" fill="#8ea1b5" stroke="#0a0404" stroke-width="0.8"/>
+              <polygon points="68,86 70,92 72,86" fill="#8ea1b5" stroke="#0a0404" stroke-width="0.8"/>
+              <!-- Knurrlinien -->
+              <path d="M34 62 L30 60" stroke="#ff6b6b" stroke-width="1" opacity="0.6" stroke-linecap="round"/>
+              <path d="M34 66 L30 66" stroke="#ff6b6b" stroke-width="1" opacity="0.6" stroke-linecap="round"/>
+            </svg>
+            <h3>Juri</h3>
+            <p>Killerfischhund. Hat Sara entführt. Endgegner.</p>
+          </div>
+
+          <!-- Kay -->
+          <div class="char-card" style="--c:#8e24aa;--ca:#4a148c;">
+            <svg class="char-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="gKayHead" cx="0.4" cy="0.3">
+                  <stop offset="0" stop-color="#e1bee7"/>
+                  <stop offset="0.55" stop-color="#8e24aa"/>
+                  <stop offset="1" stop-color="#2d0a4f"/>
+                </radialGradient>
+                <linearGradient id="gKayTent" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#8e24aa"/>
+                  <stop offset="1" stop-color="#3d0d5a"/>
+                </linearGradient>
+                <radialGradient id="gKayGem" cx="0.3" cy="0.3">
+                  <stop offset="0" stop-color="#fff"/>
+                  <stop offset="0.4" stop-color="#ffd9f2"/>
+                  <stop offset="1" stop-color="#ff3b9f"/>
+                </radialGradient>
+                <radialGradient id="gKayInk" cx="0.5" cy="0.5">
+                  <stop offset="0" stop-color="#1a0a2e" stop-opacity="0.8"/>
+                  <stop offset="0.7" stop-color="#1a0a2e" stop-opacity="0.4"/>
+                  <stop offset="1" stop-color="#1a0a2e" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <!-- Tintenwolken -->
+              <ellipse cx="24" cy="76" rx="16" ry="10" fill="url(#gKayInk)"/>
+              <ellipse cx="16" cy="88" rx="10" ry="7" fill="url(#gKayInk)"/>
+              <circle cx="108" cy="92" r="6" fill="url(#gKayInk)"/>
+              <!-- kleine Blasen -->
+              <circle cx="20" cy="70" r="1.3" fill="#1a0a2e" opacity="0.6"/>
+              <circle cx="8" cy="82" r="1" fill="#1a0a2e" opacity="0.5"/>
+              <!-- Tentakel (hinten) -->
+              <path d="M42 72 Q34 90 28 108 Q32 106 36 102" stroke="url(#gKayTent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <circle cx="30" cy="104" r="1.3" fill="#4a148c"/>
+              <circle cx="34" cy="98" r="1.2" fill="#4a148c"/>
+
+              <path d="M78 72 Q86 90 92 108 Q88 106 84 102" stroke="url(#gKayTent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <circle cx="90" cy="104" r="1.3" fill="#4a148c"/>
+              <circle cx="86" cy="98" r="1.2" fill="#4a148c"/>
+
+              <!-- Tentakel (Seite) -->
+              <path d="M50 74 Q44 96 40 114" stroke="url(#gKayTent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <circle cx="42" cy="108" r="1.2" fill="#4a148c"/>
+              <path d="M70 74 Q76 96 80 114" stroke="url(#gKayTent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <circle cx="78" cy="108" r="1.2" fill="#4a148c"/>
+
+              <!-- Tentakel vorne (eines haelt den Edelstein) -->
+              <path d="M60 74 Q58 90 54 98 Q50 104 42 102" stroke="url(#gKayTent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+              <!-- Gestohlener Edelstein -->
+              <g transform="translate(36 94)">
+                <polygon points="0,-6 5,-3 5,3 0,6 -5,3 -5,-3" fill="url(#gKayGem)" stroke="#a81f4a" stroke-width="1"/>
+                <polygon points="0,-6 5,-3 0,0 -5,-3" fill="#fff" opacity="0.5"/>
+                <circle cx="-1" cy="-2" r="1" fill="#fff"/>
+                <!-- Glanz -->
+                <g opacity="0.7" stroke="#fff" stroke-width="0.6" stroke-linecap="round">
+                  <line x1="-8" y1="-8" x2="-6" y2="-6"/>
+                  <line x1="8" y1="-8" x2="6" y2="-6"/>
+                  <line x1="0" y1="-10" x2="0" y2="-8"/>
+                </g>
+              </g>
+
+              <!-- Kopf (Glockenform) -->
+              <path d="M30 56 Q32 36 44 30 Q60 24 76 30 Q88 36 90 56 Q88 70 76 74 Q60 76 44 74 Q32 70 30 56 Z"
+                    fill="url(#gKayHead)" stroke="#2d0a4f" stroke-width="2"/>
+
+              <!-- Flecken auf Kopf -->
+              <circle cx="44" cy="38" r="1.8" fill="#ce93d8" opacity="0.65"/>
+              <circle cx="68" cy="34" r="2.2" fill="#ce93d8" opacity="0.65"/>
+              <circle cx="80" cy="48" r="1.6" fill="#ce93d8" opacity="0.55"/>
+              <circle cx="36" cy="50" r="1.4" fill="#ce93d8" opacity="0.55"/>
+              <circle cx="58" cy="32" r="1.2" fill="#ce93d8" opacity="0.5"/>
+
+              <!-- Banditen-Maske -->
+              <path d="M34 50 Q60 44 86 50 L84 58 Q60 62 36 58 Z" fill="#1a0a2e" stroke="#000" stroke-width="1.2"/>
+              <!-- Maskenschlitze fuer Augen -->
+              <ellipse cx="48" cy="54" rx="5.5" ry="4" fill="#fff"/>
+              <ellipse cx="72" cy="54" rx="5.5" ry="4" fill="#fff"/>
+              <!-- Maske Bindebaender -->
+              <path d="M86 50 Q92 48 94 52" stroke="#1a0a2e" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M88 54 L94 56" stroke="#1a0a2e" stroke-width="1.5" stroke-linecap="round"/>
+
+              <!-- Augen (schlau) -->
+              <circle cx="48" cy="54" r="2.5" fill="#000"/>
+              <circle cx="47.2" cy="53.2" r="1" fill="#fff"/>
+              <circle cx="72" cy="54" r="2.5" fill="#000"/>
+              <circle cx="71.2" cy="53.2" r="1" fill="#fff"/>
+              <!-- Augenbrauen bogisch -->
+              <path d="M42 46 Q48 43 54 46" stroke="#2d0a4f" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+              <path d="M66 46 Q72 43 78 46" stroke="#2d0a4f" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+
+              <!-- Verschmitzter Grinsen -->
+              <path d="M50 64 Q60 72 70 64 Q66 67 60 67 Q54 67 50 64 Z" fill="#4a148c" stroke="#2d0a4f" stroke-width="1.2"/>
+              <!-- Spitze Zaehne -->
+              <polygon points="54,66 55,69 56,66" fill="#fff"/>
+              <polygon points="58,66 59,70 60,66" fill="#fff"/>
+              <polygon points="62,66 63,70 64,66" fill="#fff"/>
+              <polygon points="66,66 67,69 68,66" fill="#fff"/>
+
+              <!-- Augen-Funkel (schelmisch) -->
+              <circle cx="52" cy="51" r="0.7" fill="#fff"/>
+              <circle cx="76" cy="51" r="0.6" fill="#fff"/>
+
+              <!-- Geld-Sack-Symbol auf Hut? kleines Fluchtzeichen -->
+              <path d="M96 20 L98 18 L100 20" stroke="#8e24aa" stroke-width="1" fill="none" opacity="0.6"/>
+            </svg>
+            <h3>Kay</h3>
+            <p>Tintenfisch-Dieb. Schiesst Tintenwolken. Mini-Boss in Level 3.</p>
+          </div>
+
+          <!-- Alina -->
+          <div class="char-card" style="--c:#26c6da;--ca:#00796b;">
+            <svg class="char-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="gAlinaBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#c4f4fb"/>
+                  <stop offset="0.5" stop-color="#26c6da"/>
+                  <stop offset="1" stop-color="#004d40"/>
+                </linearGradient>
+                <linearGradient id="gAlinaTent" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#26c6da"/>
+                  <stop offset="1" stop-color="#00695c"/>
+                </linearGradient>
+                <linearGradient id="gAlinaHat" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff3c7"/>
+                  <stop offset="0.7" stop-color="#f4b954"/>
+                  <stop offset="1" stop-color="#a86806"/>
+                </linearGradient>
+                <radialGradient id="gAlinaSun" cx="0.5" cy="0.5">
+                  <stop offset="0" stop-color="#fff3c7" stop-opacity="0.6"/>
+                  <stop offset="1" stop-color="#fff3c7" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <!-- Sonnenglow -->
+              <circle cx="20" cy="20" r="20" fill="url(#gAlinaSun)"/>
+              <!-- Sonnenstrahlen -->
+              <g opacity="0.55" stroke="#ffd782" stroke-width="1" stroke-linecap="round">
+                <line x1="20" y1="4" x2="20" y2="8"/>
+                <line x1="8" y1="8" x2="11" y2="11"/>
+                <line x1="4" y1="20" x2="8" y2="20"/>
+                <line x1="8" y1="32" x2="11" y2="29"/>
+                <line x1="32" y1="8" x2="29" y2="11"/>
+                <line x1="36" y1="20" x2="32" y2="20"/>
+              </g>
+              <!-- Wasser-Funkel -->
+              <g opacity="0.7" fill="#4fc3f7">
+                <path d="M100 30 L101 28 L102 30 L104 31 L102 32 L101 34 L100 32 L98 31 Z"/>
+                <path d="M96 100 L97 98 L98 100 L100 101 L98 102 L97 104 L96 102 L94 101 Z"/>
+              </g>
+
+              <!-- Tentakel hinten -->
+              <path d="M28 68 Q20 90 16 110" stroke="url(#gAlinaTent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <circle cx="18" cy="104" r="1.4" fill="#00695c"/>
+              <path d="M94 68 Q102 90 106 110" stroke="url(#gAlinaTent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <circle cx="104" cy="104" r="1.4" fill="#00695c"/>
+
+              <!-- Tentakel mittig -->
+              <path d="M42 74 Q38 98 30 116" stroke="url(#gAlinaTent)" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+              <path d="M78 74 Q82 98 90 116" stroke="url(#gAlinaTent)" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+              <path d="M60 76 Q60 106 58 118" stroke="url(#gAlinaTent)" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+
+              <!-- Saugnaepfe -->
+              <circle cx="58" cy="88" r="1.3" fill="#004d40"/>
+              <circle cx="58" cy="98" r="1.3" fill="#004d40"/>
+              <circle cx="58" cy="108" r="1.3" fill="#004d40"/>
+
+              <!-- Wasserball (mit vorderem Tentakel gehalten) -->
+              <path d="M72 78 Q86 90 98 86" stroke="url(#gAlinaTent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <g transform="translate(104 82)">
+                <circle cx="0" cy="0" r="8" fill="#ff5c8a" stroke="#a81f4a" stroke-width="1.2"/>
+                <path d="M-7 0 Q0 -3 7 0" stroke="#fff" stroke-width="1.5" fill="none"/>
+                <path d="M-7 0 Q0 3 7 0" stroke="#fff" stroke-width="1.5" fill="none"/>
+                <path d="M0 -8 L0 8" stroke="#fff" stroke-width="1.5"/>
+                <circle cx="-3" cy="-3" r="1" fill="#fff" opacity="0.85"/>
+              </g>
+
+              <!-- Hutschatten -->
+              <ellipse cx="60" cy="34" rx="44" ry="4" fill="#000" opacity="0.22"/>
+              <!-- Sonnenhut Krempe -->
+              <ellipse cx="60" cy="31" rx="42" ry="6" fill="url(#gAlinaHat)" stroke="#704500" stroke-width="1.5"/>
+              <path d="M22 31 Q60 38 98 31" stroke="#a86806" stroke-width="0.8" fill="none" opacity="0.6"/>
+              <!-- Hutspitze -->
+              <path d="M44 31 Q48 14 60 11 Q72 14 76 31 Z" fill="url(#gAlinaHat)" stroke="#704500" stroke-width="1.5"/>
+              <!-- Hutband -->
+              <path d="M44 27 Q60 31 76 27 L75 31 Q60 35 45 31 Z" fill="#ff5c8a" stroke="#a81f4a" stroke-width="0.8"/>
+              <!-- Blume -->
+              <g transform="translate(72 20)">
+                <circle cx="-3" cy="-1" r="2.3" fill="#ff9ec7"/>
+                <circle cx="3" cy="-1" r="2.3" fill="#ff9ec7"/>
+                <circle cx="-2" cy="3" r="2.3" fill="#ff9ec7"/>
+                <circle cx="2" cy="3" r="2.3" fill="#ff9ec7"/>
+                <circle cx="0" cy="-3" r="2.3" fill="#ff9ec7"/>
+                <circle cx="0" cy="0" r="1.8" fill="#ffd782"/>
+                <circle cx="-0.5" cy="-0.5" r="0.6" fill="#fff" opacity="0.9"/>
+              </g>
+              <!-- Seestern am Hut -->
+              <g transform="translate(46 22)" opacity="0.95">
+                <path d="M0 -4 L1 -1 L4 -1 L1.5 1 L2.5 4 L0 2 L-2.5 4 L-1.5 1 L-4 -1 L-1 -1 Z"
+                      fill="#ffd782" stroke="#a86806" stroke-width="0.6"/>
+              </g>
+
+              <!-- Kopf -->
+              <ellipse cx="60" cy="56" rx="36" ry="24" fill="url(#gAlinaBody)" stroke="#004d40" stroke-width="2"/>
+
+              <!-- Bauchschimmer -->
+              <path d="M34 60 Q60 76 86 60 Q80 74 60 76 Q40 74 34 60 Z" fill="#fff" opacity="0.12"/>
+
+              <!-- Flecken -->
+              <circle cx="44" cy="62" r="1.5" fill="#fff" opacity="0.55"/>
+              <circle cx="76" cy="62" r="1.5" fill="#fff" opacity="0.55"/>
+              <circle cx="60" cy="70" r="1.8" fill="#fff" opacity="0.5"/>
+
+              <!-- Lei (Blumenkette) -->
+              <g>
+                <path d="M30 72 Q60 82 90 72" stroke="#ff9ec7" stroke-width="1" fill="none" opacity="0.6"/>
+                <circle cx="34" cy="74" r="2" fill="#ff9ec7" stroke="#a81f4a" stroke-width="0.4"/>
+                <circle cx="34" cy="74" r="0.8" fill="#ffd782"/>
+                <circle cx="44" cy="78" r="2" fill="#ffd782" stroke="#a86806" stroke-width="0.4"/>
+                <circle cx="44" cy="78" r="0.7" fill="#ff9ec7"/>
+                <circle cx="54" cy="80" r="2" fill="#fff" stroke="#a81f4a" stroke-width="0.4"/>
+                <circle cx="54" cy="80" r="0.7" fill="#ffd782"/>
+                <circle cx="66" cy="80" r="2" fill="#ff9ec7" stroke="#a81f4a" stroke-width="0.4"/>
+                <circle cx="66" cy="80" r="0.7" fill="#ffd782"/>
+                <circle cx="76" cy="78" r="2" fill="#ffd782" stroke="#a86806" stroke-width="0.4"/>
+                <circle cx="76" cy="78" r="0.7" fill="#ff9ec7"/>
+                <circle cx="86" cy="74" r="2" fill="#ff9ec7" stroke="#a81f4a" stroke-width="0.4"/>
+                <circle cx="86" cy="74" r="0.8" fill="#ffd782"/>
+              </g>
+
+              <!-- Wimpern -->
+              <path d="M40 47 L38 44" stroke="#004d40" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M45 46 L45 42" stroke="#004d40" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M50 47 L52 44" stroke="#004d40" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M70 47 L68 44" stroke="#004d40" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M75 46 L75 42" stroke="#004d40" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M80 47 L82 44" stroke="#004d40" stroke-width="1.5" stroke-linecap="round"/>
+
+              <!-- Augen (gross, mit Sparkle) -->
+              <ellipse cx="45" cy="52" rx="6" ry="6.5" fill="#fff"/>
+              <circle cx="44.5" cy="52.5" r="3.8" fill="#004d40"/>
+              <circle cx="43.5" cy="51.5" r="1.7" fill="#000"/>
+              <circle cx="42.8" cy="50.8" r="1.2" fill="#fff"/>
+              <circle cx="46" cy="54" r="0.8" fill="#fff" opacity="0.8"/>
+
+              <ellipse cx="75" cy="52" rx="6" ry="6.5" fill="#fff"/>
+              <circle cx="74.5" cy="52.5" r="3.8" fill="#004d40"/>
+              <circle cx="73.5" cy="51.5" r="1.7" fill="#000"/>
+              <circle cx="72.8" cy="50.8" r="1.2" fill="#fff"/>
+              <circle cx="76" cy="54" r="0.8" fill="#fff" opacity="0.8"/>
+
+              <!-- Rote Wangen -->
+              <ellipse cx="38" cy="62" rx="4" ry="2.6" fill="#ff5c8a" opacity="0.55"/>
+              <ellipse cx="82" cy="62" rx="4" ry="2.6" fill="#ff5c8a" opacity="0.55"/>
+
+              <!-- Strahlendes Laecheln -->
+              <path d="M50 64 Q60 72 70 64 Q60 68 50 64 Z" fill="#004d40" stroke="#004d40" stroke-width="1.3"/>
+              <path d="M53 65 Q60 68 67 65" stroke="#fff" stroke-width="1.3" fill="none"/>
+            </svg>
+            <h3>Alina</h3>
+            <p>Fliegende Riesenkrake. Kommt am Ende zur Rettung. Kennt einen Traumstrand.</p>
+          </div>
+
+          <!-- Leon -->
+          <div class="char-card" style="--c:#c792ea;--ca:#6a1b9a;">
+            <svg class="char-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="gLeonBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#eadaff"/>
+                  <stop offset="0.5" stop-color="#b080e0"/>
+                  <stop offset="1" stop-color="#3d1060"/>
+                </linearGradient>
+                <linearGradient id="gLeonTent" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#b080e0"/>
+                  <stop offset="1" stop-color="#5e2080"/>
+                </linearGradient>
+                <linearGradient id="gLeonDrink" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffd782"/>
+                  <stop offset="0.5" stop-color="#ff9ec7"/>
+                  <stop offset="1" stop-color="#ff5c8a"/>
+                </linearGradient>
+                <radialGradient id="gLeonSun" cx="0.5" cy="0.5">
+                  <stop offset="0" stop-color="#ffd782" stop-opacity="0.5"/>
+                  <stop offset="1" stop-color="#ffd782" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <!-- Sonnenglow -->
+              <circle cx="100" cy="22" r="22" fill="url(#gLeonSun)"/>
+              <g opacity="0.55" stroke="#ffd782" stroke-width="0.9" stroke-linecap="round">
+                <line x1="100" y1="4" x2="100" y2="8"/>
+                <line x1="114" y1="12" x2="110" y2="14"/>
+                <line x1="86" y1="12" x2="90" y2="14"/>
+                <line x1="114" y1="30" x2="110" y2="28"/>
+              </g>
+
+              <!-- Funkel -->
+              <g opacity="0.65" fill="#fff">
+                <circle cx="16" cy="34" r="1.2"/>
+                <circle cx="108" cy="98" r="1"/>
+                <circle cx="12" cy="90" r="1"/>
+              </g>
+
+              <!-- Tentakel hinten links -->
+              <path d="M20 62 Q12 88 6 106 Q10 108 14 104" stroke="url(#gLeonTent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <circle cx="12" cy="104" r="1.4" fill="#3d1060"/>
+              <circle cx="16" cy="96" r="1.3" fill="#3d1060"/>
+
+              <!-- Tentakel hinten rechts -->
+              <path d="M74 62 Q86 88 92 106 Q88 108 84 104" stroke="url(#gLeonTent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <circle cx="88" cy="104" r="1.4" fill="#3d1060"/>
+
+              <!-- Mittlere Tentakel -->
+              <path d="M34 70 Q30 96 26 116" stroke="url(#gLeonTent)" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+              <path d="M48 74 Q50 104 46 118" stroke="url(#gLeonTent)" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+              <path d="M62 74 Q66 102 72 116" stroke="url(#gLeonTent)" stroke-width="4.8" stroke-linecap="round" fill="none"/>
+
+              <!-- Saugnaepfe -->
+              <circle cx="46" cy="90" r="1.2" fill="#3d1060"/>
+              <circle cx="46" cy="100" r="1.2" fill="#3d1060"/>
+              <circle cx="46" cy="110" r="1.2" fill="#3d1060"/>
+
+              <!-- Hawaii-Tentakel rechts (haelt Cocktail) -->
+              <path d="M70 60 Q86 46 94 38 Q98 32 96 28" stroke="url(#gLeonTent)" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+              <!-- Cocktailglas (Martini) -->
+              <!-- Stiel + Fuss -->
+              <ellipse cx="96" cy="60" rx="9" ry="2" fill="#3d1060"/>
+              <line x1="96" y1="60" x2="96" y2="46" stroke="#3d1060" stroke-width="1.5"/>
+              <!-- Glas-Schale -->
+              <polygon points="82,22 110,22 96,46" fill="url(#gLeonDrink)" stroke="#3d1060" stroke-width="1.3"/>
+              <!-- Eiswuerfel -->
+              <rect x="90" y="30" width="5" height="5" rx="0.6" fill="#e0f4ff" opacity="0.85" stroke="#3d1060" stroke-width="0.4"/>
+              <rect x="96" y="33" width="4" height="4" rx="0.4" fill="#e0f4ff" opacity="0.75" stroke="#3d1060" stroke-width="0.4"/>
+              <!-- Schaum -->
+              <ellipse cx="96" cy="22" rx="14" ry="1.8" fill="#fff" opacity="0.9"/>
+              <!-- Kirsche -->
+              <circle cx="88" cy="20" r="2.2" fill="#ff3b6b" stroke="#8a0030" stroke-width="0.6"/>
+              <circle cx="87.3" cy="19.3" r="0.8" fill="#fff" opacity="0.8"/>
+              <path d="M89 18 Q91 14 94 14" stroke="#2e7d32" stroke-width="1" fill="none"/>
+              <!-- Strohhalm -->
+              <line x1="100" y1="20" x2="110" y2="6" stroke="#ffd782" stroke-width="2"/>
+              <line x1="100" y1="20" x2="110" y2="6" stroke="#ff5c8a" stroke-width="0.7" stroke-dasharray="2 1"/>
+              <!-- Schirmchen -->
+              <g transform="translate(104 10) rotate(25)">
+                <path d="M-6 0 Q0 -6 6 0 Z" fill="#ff5c8a" stroke="#8a0030" stroke-width="0.6"/>
+                <path d="M-6 0 L6 0" stroke="#8a0030" stroke-width="0.5"/>
+                <path d="M0 -5 L0 10" stroke="#8a5a00" stroke-width="0.8"/>
+                <circle cx="0" cy="-1" r="0.5" fill="#fff" opacity="0.8"/>
+              </g>
+              <!-- Palmenblatt im Glas -->
+              <path d="M98 24 Q104 18 108 14" stroke="#2e7d32" stroke-width="1.3" fill="none"/>
+              <path d="M100 26 Q106 22 104 16" stroke="#2e7d32" stroke-width="1.3" fill="none"/>
+
+              <!-- Kopf (Schatten) -->
+              <ellipse cx="48" cy="74" rx="32" ry="4" fill="#000" opacity="0.18"/>
+              <!-- Kopf -->
+              <ellipse cx="46" cy="50" rx="34" ry="26" fill="url(#gLeonBody)" stroke="#3d1060" stroke-width="2"/>
+
+              <!-- Kopf-Highlight -->
+              <path d="M22 40 Q40 32 60 36" stroke="#fff" stroke-width="2" fill="none" opacity="0.45"/>
+
+              <!-- Lila Flecken -->
+              <circle cx="32" cy="60" r="1.5" fill="#ead6ff" opacity="0.6"/>
+              <circle cx="62" cy="62" r="1.8" fill="#ead6ff" opacity="0.6"/>
+              <circle cx="46" cy="68" r="1.3" fill="#ead6ff" opacity="0.55"/>
+
+              <!-- Sonnenbrille Rahmen -->
+              <rect x="22" y="42" width="50" height="3" fill="#1a1a2e" rx="1"/>
+              <!-- Bruecke -->
+              <line x1="44" y1="44" x2="50" y2="44" stroke="#1a1a2e" stroke-width="2"/>
+              <!-- Glaeser -->
+              <path d="M25 45 Q25 56 35 56 Q43 56 43 47 L43 45 Z" fill="#0a0a15" stroke="#1a1a2e" stroke-width="1.2"/>
+              <path d="M51 45 Q51 56 61 56 Q69 56 69 47 L69 45 Z" fill="#0a0a15" stroke="#1a1a2e" stroke-width="1.2"/>
+              <!-- Glanz (Sonne) -->
+              <path d="M27 48 Q32 46 36 49" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.85"/>
+              <path d="M53 48 Q58 46 62 49" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.85"/>
+              <circle cx="30" cy="51" r="0.6" fill="#fff"/>
+              <circle cx="56" cy="51" r="0.6" fill="#fff"/>
+
+              <!-- Blumen-Hawaiikette -->
+              <g>
+                <path d="M18 72 Q46 82 76 72" stroke="#ff9ec7" stroke-width="0.8" fill="none" opacity="0.55"/>
+                <circle cx="22" cy="74" r="1.8" fill="#ff5c8a"/>
+                <circle cx="30" cy="78" r="1.8" fill="#ffd782"/>
+                <circle cx="40" cy="82" r="1.8" fill="#fff" stroke="#ff9ec7" stroke-width="0.4"/>
+                <circle cx="50" cy="83" r="1.8" fill="#ff5c8a"/>
+                <circle cx="60" cy="82" r="1.8" fill="#ffd782"/>
+                <circle cx="70" cy="78" r="1.8" fill="#ff5c8a"/>
+              </g>
+
+              <!-- Smirk (schief-entspannt) -->
+              <path d="M32 62 Q44 70 58 62" stroke="#3d1060" stroke-width="2.2" fill="#3d1060" stroke-linecap="round"/>
+              <!-- Zahnglanz -->
+              <circle cx="46" cy="65" r="0.8" fill="#fff"/>
+              <circle cx="50" cy="66" r="0.6" fill="#fff"/>
+
+              <!-- Schnurrbart-Andeutung (cooler Skyler) -->
+              <path d="M36 60 Q40 59 44 60" stroke="#3d1060" stroke-width="0.8" fill="none" opacity="0.5"/>
+
+              <!-- Wange -->
+              <ellipse cx="20" cy="58" rx="3" ry="2" fill="#ff5c8a" opacity="0.45"/>
+            </svg>
+            <h3>Leon</h3>
+            <p>Fliegende Riesenkrake. Cocktails gehen auf ihn. Alinas Partner-in-Rescue.</p>
+          </div>
+
+          <!-- Mama - Roboterfisch -->
+          <div class="char-card char-card-mama" style="--c:#ff5c8a;--ca:#a81f4a;">
+            <svg class="char-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="gMamaBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fdfeff"/>
+                  <stop offset="0.2" stop-color="#dae2ec"/>
+                  <stop offset="0.55" stop-color="#a7b5c7"/>
+                  <stop offset="1" stop-color="#4c5968"/>
+                </linearGradient>
+                <linearGradient id="gMamaBelly" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f0f4f9"/>
+                  <stop offset="1" stop-color="#8096ae"/>
+                </linearGradient>
+                <linearGradient id="gMamaPink" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ff3b7f"/>
+                  <stop offset="0.5" stop-color="#ff5c8a"/>
+                  <stop offset="1" stop-color="#ff9ec7"/>
+                </linearGradient>
+                <radialGradient id="gMamaScreen" cx="0.3" cy="0.25">
+                  <stop offset="0" stop-color="#5ac3ff"/>
+                  <stop offset="0.5" stop-color="#1e5a8a"/>
+                  <stop offset="1" stop-color="#05182a"/>
+                </radialGradient>
+                <radialGradient id="gMamaAura" cx="0.5" cy="0.5">
+                  <stop offset="0" stop-color="#ff5c8a" stop-opacity="0.25"/>
+                  <stop offset="1" stop-color="#ff5c8a" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="gMamaEye" cx="0.3" cy="0.3">
+                  <stop offset="0" stop-color="#5ac3ff"/>
+                  <stop offset="0.6" stop-color="#1976d2"/>
+                  <stop offset="1" stop-color="#0a2540"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Warme Aura -->
+              <circle cx="60" cy="60" r="58" fill="url(#gMamaAura)"/>
+
+              <!-- Schwebende Herzen -->
+              <g opacity="0.7">
+                <path d="M18 34 C17 32 14 33 14 35 C14 37 18 39 18 39 C18 39 22 37 22 35 C22 33 19 32 18 34 Z"
+                      fill="#ff9ec7" stroke="#a81f4a" stroke-width="0.5"/>
+                <path d="M104 90 C103 88 100 89 100 91 C100 93 104 95 104 95 C104 95 108 93 108 91 C108 89 105 88 104 90 Z"
+                      fill="#ff9ec7" stroke="#a81f4a" stroke-width="0.4" opacity="0.8"/>
+              </g>
+              <!-- Datenpartikel -->
+              <g opacity="0.6" fill="#4fc3f7">
+                <rect x="12" y="66" width="2" height="2" rx="0.3"/>
+                <rect x="8" y="74" width="1.5" height="1.5" rx="0.3"/>
+                <rect x="106" y="38" width="1.5" height="1.5" rx="0.3"/>
+                <rect x="110" y="46" width="2" height="2" rx="0.3"/>
+              </g>
+
+              <!-- Antennen-Arm -->
+              <rect x="58.5" y="26" width="3" height="10" fill="#2c3e50"/>
+              <rect x="56" y="34" width="8" height="3" rx="1" fill="#8ea1b5" stroke="#2c3e50" stroke-width="0.6"/>
+              <!-- Herz-Antenne -->
+              <path d="M60 20 C58 16 52 16 52 20 C52 24 60 28 60 28 C60 28 68 24 68 20 C68 16 62 16 60 20 Z"
+                    fill="url(#gMamaPink)" stroke="#a81f4a" stroke-width="1"/>
+              <circle cx="56.5" cy="19" r="1.3" fill="#fff" opacity="0.9"/>
+              <!-- Antennen-Ping -->
+              <g opacity="0.7" stroke="#ff9ec7" stroke-width="0.6" fill="none">
+                <circle cx="60" cy="22" r="11"/>
+                <circle cx="60" cy="22" r="14" opacity="0.5"/>
+              </g>
+
+              <!-- Koerper-Schatten -->
+              <ellipse cx="60" cy="88" rx="38" ry="4" fill="#000" opacity="0.2"/>
+
+              <!-- Schwanzflosse mech -->
+              <polygon points="92,62 116,42 105,52 116,62 105,72 116,84" fill="#8ea1b5" stroke="#2c3e50" stroke-width="1.5"/>
+              <rect x="103" y="54" width="8" height="1.5" fill="#2c3e50"/>
+              <rect x="103" y="69" width="8" height="1.5" fill="#2c3e50"/>
+              <!-- Glow am Motor -->
+              <circle cx="98" cy="62" r="2" fill="#4fc3f7" opacity="0.8"/>
+              <circle cx="98" cy="62" r="1" fill="#fff"/>
+
+              <!-- Metall-Koerper -->
+              <path d="M22 62 Q26 44 36 38 Q60 32 84 38 Q94 44 98 62 Q94 80 84 86 Q60 92 36 86 Q26 80 22 62 Z"
+                    fill="url(#gMamaBody)" stroke="#2c3e50" stroke-width="2"/>
+
+              <!-- Koerper-Highlight -->
+              <path d="M30 46 Q48 40 70 44" stroke="#fff" stroke-width="2" fill="none" opacity="0.55"/>
+
+              <!-- Bauchplatte -->
+              <path d="M36 66 Q60 74 84 66 Q80 82 60 84 Q40 82 36 66 Z"
+                    fill="url(#gMamaBelly)" stroke="#2c3e50" stroke-width="1.2"/>
+
+              <!-- Panel-Linien -->
+              <line x1="56" y1="38" x2="56" y2="86" stroke="#2c3e50" stroke-width="0.7" stroke-dasharray="2 2" opacity="0.4"/>
+
+              <!-- Nieten -->
+              <g fill="#2c3e50">
+                <circle cx="34" cy="50" r="1.5"/>
+                <circle cx="34" cy="76" r="1.5"/>
+                <circle cx="82" cy="50" r="1.5"/>
+                <circle cx="82" cy="76" r="1.5"/>
+              </g>
+              <!-- Nieten-Glanz -->
+              <g fill="#fff" opacity="0.7">
+                <circle cx="33.5" cy="49.5" r="0.4"/>
+                <circle cx="33.5" cy="75.5" r="0.4"/>
+                <circle cx="81.5" cy="49.5" r="0.4"/>
+                <circle cx="81.5" cy="75.5" r="0.4"/>
+              </g>
+
+              <!-- Brust-/Bauchflosse -->
+              <path d="M40 82 Q34 92 44 90 Q48 86 44 82 Z" fill="#8ea1b5" stroke="#2c3e50" stroke-width="1.2"/>
+              <path d="M40 84 L44 88" stroke="#2c3e50" stroke-width="0.5" opacity="0.6"/>
+
+              <!-- Pink-Stripes auf Koerper (Muttischimmer) -->
+              <path d="M28 58 Q60 50 92 58" stroke="#ff9ec7" stroke-width="1.2" fill="none" opacity="0.7" stroke-dasharray="3 2"/>
+
+              <!-- Pinke Schleife am Hals -->
+              <g>
+                <path d="M48 40 Q60 46 72 40 L70 44 Q60 48 50 44 Z" fill="url(#gMamaPink)" stroke="#a81f4a" stroke-width="0.8"/>
+                <path d="M48 40 L44 36 L46 41 Z" fill="#ff9ec7" stroke="#a81f4a" stroke-width="0.6"/>
+                <path d="M72 40 L76 36 L74 41 Z" fill="#ff9ec7" stroke="#a81f4a" stroke-width="0.6"/>
+                <circle cx="60" cy="42" r="1.8" fill="#ff9ec7" stroke="#a81f4a" stroke-width="0.5"/>
+                <circle cx="60" cy="42" r="0.7" fill="#fff" opacity="0.85"/>
+              </g>
+
+              <!-- Termin-Display (Kalender) -->
+              <rect x="38" y="50" width="22" height="16" rx="2.5" fill="url(#gMamaScreen)" stroke="#2c3e50" stroke-width="1.2"/>
+              <!-- Header-Leiste -->
+              <rect x="38" y="50" width="22" height="3.5" rx="2.5" fill="url(#gMamaPink)"/>
+              <rect x="38" y="52" width="22" height="1.5" fill="url(#gMamaPink)"/>
+              <text x="49" y="53" font-family="monospace" font-size="2.4" fill="#fff" text-anchor="middle" font-weight="bold">TERMIN</text>
+              <!-- Ring-Loecher -->
+              <circle cx="42" cy="50" r="0.6" fill="#2c3e50"/>
+              <circle cx="56" cy="50" r="0.6" fill="#2c3e50"/>
+              <!-- Kalender-Grid -->
+              <g opacity="0.75" stroke="#4fc3f7" stroke-width="0.4" fill="none">
+                <line x1="41" y1="56" x2="57" y2="56"/>
+                <line x1="41" y1="59" x2="57" y2="59"/>
+                <line x1="41" y1="62" x2="57" y2="62"/>
+                <line x1="44" y1="54" x2="44" y2="64"/>
+                <line x1="48" y1="54" x2="48" y2="64"/>
+                <line x1="52" y1="54" x2="52" y2="64"/>
+                <line x1="56" y1="54" x2="56" y2="64"/>
+              </g>
+              <!-- Markierte Termine -->
+              <rect x="45" y="57" width="2.5" height="1.8" fill="#ff5c8a" rx="0.2"/>
+              <rect x="53" y="60" width="2.5" height="1.8" fill="#4caf50" rx="0.2"/>
+              <!-- Blink-Cursor -->
+              <rect x="49" y="60" width="2.5" height="1.8" fill="#ffd54f" rx="0.2" opacity="0.85"/>
+              <!-- Ausrufezeichen (heute wichtig) -->
+              <circle cx="56" cy="63.5" r="0.8" fill="#ff3b6b"/>
+
+              <!-- Freundliches Auge -->
+              <circle cx="74" cy="56" r="7" fill="#fff" stroke="#2c3e50" stroke-width="1.4"/>
+              <circle cx="74" cy="56" r="5" fill="url(#gMamaEye)"/>
+              <circle cx="73.5" cy="55.5" r="2.2" fill="#0a2540"/>
+              <circle cx="72.8" cy="54.8" r="1.1" fill="#fff"/>
+              <circle cx="76" cy="58" r="0.6" fill="#fff" opacity="0.85"/>
+              <!-- Wimpern -->
+              <path d="M68 50 L66 48" stroke="#2c3e50" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M72 48 L72 45" stroke="#2c3e50" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M76 48 L77 45" stroke="#2c3e50" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M80 50 L82 48" stroke="#2c3e50" stroke-width="1.4" stroke-linecap="round"/>
+              <!-- Augenbraue (liebevoll) -->
+              <path d="M69 44 Q74 41 80 44" stroke="#2c3e50" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+              <!-- Wange am Auge -->
+              <ellipse cx="82" cy="62" rx="3" ry="2" fill="#ff5c8a" opacity="0.5"/>
+
+              <!-- Lautsprecher-Mund (laechelt) -->
+              <rect x="66" y="66" width="14" height="5" rx="2.5" fill="#2c3e50"/>
+              <g stroke="#8ea1b5" stroke-width="0.6">
+                <line x1="68" y1="66" x2="68" y2="71"/>
+                <line x1="70" y1="66" x2="70" y2="71"/>
+                <line x1="72" y1="66" x2="72" y2="71"/>
+                <line x1="74" y1="66" x2="74" y2="71"/>
+                <line x1="76" y1="66" x2="76" y2="71"/>
+                <line x1="78" y1="66" x2="78" y2="71"/>
+              </g>
+              <!-- Mini-Lautsprecher-Wellen -->
+              <path d="M82 66 Q84 68 82 71" stroke="#4fc3f7" stroke-width="0.7" fill="none" opacity="0.7"/>
+              <path d="M84 64 Q88 68 84 73" stroke="#4fc3f7" stroke-width="0.6" fill="none" opacity="0.5"/>
+
+              <!-- Status-LEDs -->
+              <g>
+                <circle cx="60" cy="76" r="1.7" fill="#4caf50" stroke="#2c3e50" stroke-width="0.3"/>
+                <circle cx="59.5" cy="75.5" r="0.5" fill="#c8f7c9"/>
+                <circle cx="66" cy="76" r="1.7" fill="#ffd54f" stroke="#2c3e50" stroke-width="0.3"/>
+                <circle cx="65.5" cy="75.5" r="0.5" fill="#fff6c0"/>
+                <circle cx="72" cy="76" r="1.7" fill="#4fc3f7" stroke="#2c3e50" stroke-width="0.3"/>
+                <circle cx="71.5" cy="75.5" r="0.5" fill="#c3ebff"/>
+              </g>
+
+              <!-- Zahnrad (Termin-Organisator) -->
+              <g transform="translate(90 68)">
+                <circle cx="0" cy="0" r="5" fill="#dce4ef" stroke="#2c3e50" stroke-width="1"/>
+                <circle cx="0" cy="0" r="2" fill="#ff5c8a"/>
+                <rect x="-0.8" y="-6.5" width="1.6" height="2.5" fill="#2c3e50"/>
+                <rect x="-0.8" y="4" width="1.6" height="2.5" fill="#2c3e50"/>
+                <rect x="-6.5" y="-0.8" width="2.5" height="1.6" fill="#2c3e50"/>
+                <rect x="4" y="-0.8" width="2.5" height="1.6" fill="#2c3e50"/>
+                <rect x="-5" y="-5" width="2" height="2" fill="#2c3e50" transform="rotate(45 -4 -4)"/>
+                <rect x="3" y="-5" width="2" height="2" fill="#2c3e50" transform="rotate(45 4 -4)"/>
+                <rect x="-5" y="3" width="2" height="2" fill="#2c3e50" transform="rotate(45 -4 4)"/>
+                <rect x="3" y="3" width="2" height="2" fill="#2c3e50" transform="rotate(45 4 4)"/>
+              </g>
+
+              <!-- Herz-Sticker am Koerper -->
+              <g transform="translate(30 70)" opacity="0.75">
+                <path d="M0 -2 C-2 -4 -5 -2.5 -5 0 C-5 2.5 0 5 0 5 C0 5 5 2.5 5 0 C5 -2.5 2 -4 0 -2 Z"
+                      fill="#ff5c8a" stroke="#a81f4a" stroke-width="0.6"/>
+              </g>
+            </svg>
+            <h3>Mama <span class="char-badge">DIE BESTE</span></h3>
+            <p>Roboterfisch mit eingebautem Terminkalender. Hat alles im Blick. Niemand verpasst einen Arzttermin.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVELS -->
+    <section class="levels-section">
+      <div class="container">
+        <h2 class="section-title">Die Level</h2>
+        <ol class="levels-list">
+          <li class="level-card" style="--lc1:#f4a261;--lc2:#e76f51;">
+            <div class="level-num">1</div>
+            <div class="level-body">
+              <h3>Das verschwundene Leuchten</h3>
+              <p class="level-theme">Korallenriff · Sonnenuntergang</p>
+              <p>Sanft wackelnde Korallen. Erste Perlen, erste Flaps. Acht Punkte bis zum Ausgang.</p>
+            </div>
+          </li>
+          <li class="level-card" style="--lc1:#9c27b0;--lc2:#4a148c;">
+            <div class="level-num">2</div>
+            <div class="level-body">
+              <h3>Die Fisch-Unterwelt</h3>
+              <p class="level-theme">Neon-Algen · Wracks</p>
+              <p>Ab hier schwimmen Piranhas aus dem Nichts. Arthurs Blasen-Torpedos schalten sie automatisch aus.</p>
+            </div>
+          </li>
+          <li class="level-card" style="--lc1:#607d8b;--lc2:#263238;">
+            <div class="level-num">3</div>
+            <div class="level-body">
+              <h3>Kays Angriff!</h3>
+              <p class="level-theme">Ruinen · Sturm · Haie</p>
+              <p>Offener Ozean. Kay schiesst Tintenwolken. Erste Haie spurten quer durchs Bild. Boss-Kampf.</p>
+            </div>
+          </li>
+          <li class="level-card" style="--lc1:#ff9800;--lc2:#3e2723;">
+            <div class="level-num">4</div>
+            <div class="level-body">
+              <h3>Der Abgrund - Juris Reich</h3>
+              <p class="level-theme">Tiefsee · Anglerfische</p>
+              <p>Elektro-Aale schiessen gelbe Orbs zurück. Sauerstoff wird knapp. Saras Stimme hallt aus der Dunkelheit.</p>
+            </div>
+          </li>
+          <li class="level-card" style="--lc1:#ff5722;--lc2:#b71c1c;">
+            <div class="level-num">5</div>
+            <div class="level-body">
+              <h3>Der letzte Kampf</h3>
+              <p class="level-theme">Vulkan · Lava · Quallen-Schwarm</p>
+              <p>Alles auf einmal: brodelnde Lava, Quallen zu dritt, Juri persönlich. Und dann: zwei riesige Schatten von oben.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features-section">
+      <div class="container">
+        <h2 class="section-title">Was drin steckt</h2>
+        <div class="features-grid">
+          <div class="feat"><div class="feat-icon">🌊</div><h3>Screen-Shake &amp; Partikel</h3><p>Jeder Pipe-Pass, jeder Kill, jeder Treffer knallt.</p></div>
+          <div class="feat"><div class="feat-icon">⚡</div><h3>Combo-System</h3><p>Kette Pipe-Pässe und Kills - ab x10 wird's goldgelb.</p></div>
+          <div class="feat"><div class="feat-icon">🦈</div><h3>4 Gegnertypen</h3><p>Piranha, Hai (Sprint), Elektro-Aal (schießt zurück), Quallen-Schwarm.</p></div>
+          <div class="feat"><div class="feat-icon">👑</div><h3>2 Bosskämpfe</h3><p>Kay in Level 3, Juri im finalen Vulkan.</p></div>
+          <div class="feat"><div class="feat-icon">💠</div><h3>Power-Ups</h3><p>Schild, Sauerstoff, Tintenwolke, Leuchtblitz, magische Muschel.</p></div>
+          <div class="feat"><div class="feat-icon">🎵</div><h3>Zwei Soundtracks</h3><p>Morning im Menü, Aquarium-Jazz als Ambient. SFX im Spiel.</p></div>
+          <div class="feat"><div class="feat-icon">🏆</div><h3>Highscores</h3><p>Endlos-Modus in drei Schwierigkeiten mit lokalem Ranking.</p></div>
+          <div class="feat"><div class="feat-icon">📱</div><h3>Installierbar</h3><p>Als App auf Home-Screen - Android &amp; iOS. Offline spielbar.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTROLS -->
+    <section class="controls-section">
+      <div class="container">
+        <h2 class="section-title">Steuerung</h2>
+        <div class="controls-grid">
+          <div class="ctrl"><div class="key">Leertaste</div><p>Schwimmen / Flap</p></div>
+          <div class="ctrl"><div class="key">Tap / Klick</div><p>Schwimmen / Flap</p></div>
+          <div class="ctrl"><div class="key">P</div><p>Pause</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL / PWA -->
+    <section class="install-section" id="install">
+      <div class="container">
+        <div class="install-header">
+          <div class="install-pill">PWA</div>
+          <h2 class="section-title">Auf dem Handy spielen</h2>
+          <p class="install-sub">Installiere Arthurs Bossfight als App auf deinem Startbildschirm - mit eigenem Icon, im Vollbild, auch offline spielbar.</p>
+        </div>
+
+        <div class="install-card-grid">
+          <!-- ANDROID -->
+          <article class="install-card install-android">
+            <header class="install-card-head">
+              <div class="install-phone" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="48" height="48">
+                  <rect x="14" y="6" width="36" height="52" rx="6" fill="#062c43" stroke="#6ec8ff" stroke-width="2"/>
+                  <rect x="18" y="13" width="28" height="38" rx="2" fill="#1fa8c7"/>
+                  <circle cx="32" cy="55" r="2" fill="#6ec8ff"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Android · Chrome</h3>
+                <p class="platform-tag">Empfohlen</p>
+              </div>
+            </header>
+            <ol class="install-steps">
+              <li>Tippe oben auf <strong>"Jetzt als App installieren"</strong>.</li>
+              <li>Kein Button sichtbar? Öffne das <strong>Chrome-Menü</strong> (⋮ oben rechts) und wähle <strong>"App installieren"</strong> oder <strong>"Zum Startbildschirm hinzufügen"</strong>.</li>
+              <li>Bestätige mit <strong>Installieren</strong>.</li>
+              <li>Arthurs Icon erscheint auf deinem Startbildschirm. Antippen - fertig.</li>
+            </ol>
+          </article>
+
+          <!-- iOS -->
+          <article class="install-card install-ios">
+            <header class="install-card-head">
+              <div class="install-phone" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="48" height="48">
+                  <rect x="14" y="6" width="36" height="52" rx="7" fill="#1a1a1a" stroke="#bbb" stroke-width="2"/>
+                  <rect x="26" y="9" width="12" height="3" rx="1.5" fill="#333"/>
+                  <rect x="18" y="16" width="28" height="36" rx="2" fill="#f4a261"/>
+                </svg>
+              </div>
+              <div>
+                <h3>iPhone · Safari</h3>
+                <p class="platform-tag">iOS 16+</p>
+              </div>
+            </header>
+            <ol class="install-steps">
+              <li>Tippe unten auf das <strong>Teilen-Symbol</strong> <span class="icon-inline">&#x2B06;&#xFE0F;</span> (Quadrat mit Pfeil nach oben).</li>
+              <li>Wähle <strong>"Zum Home-Bildschirm"</strong>.</li>
+              <li>Tippe rechts oben auf <strong>"Hinzufügen"</strong>.</li>
+              <li>Das Arthur-Icon erscheint wie eine native App auf deinem Home-Bildschirm.</li>
+            </ol>
+          </article>
+
+          <!-- DESKTOP -->
+          <article class="install-card install-desktop">
+            <header class="install-card-head">
+              <div class="install-phone" aria-hidden="true">
+                <svg viewBox="0 0 64 64" width="48" height="48">
+                  <rect x="6" y="12" width="52" height="34" rx="3" fill="#062c43" stroke="#6ec8ff" stroke-width="2"/>
+                  <rect x="10" y="16" width="44" height="26" fill="#1fa8c7"/>
+                  <rect x="24" y="46" width="16" height="6" fill="#6ec8ff"/>
+                  <rect x="18" y="52" width="28" height="3" rx="1" fill="#6ec8ff"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Desktop · Chrome/Edge</h3>
+                <p class="platform-tag">macOS · Windows · Linux</p>
+              </div>
+            </header>
+            <ol class="install-steps">
+              <li>Tippe auf <strong>"Jetzt als App installieren"</strong>.</li>
+              <li>Oder: Installations-Symbol rechts in der Adresszeile (Monitor mit Pfeil).</li>
+              <li>Bestätigen - die App öffnet sich in einem eigenen Fenster.</li>
+            </ol>
+          </article>
+        </div>
+
+        <div class="install-benefits">
+          <div class="benefit">
+            <div class="benefit-icon">📱</div>
+            <div>
+              <strong>Eigenes App-Icon</strong>
+              <p>Arthurs Gesicht landet direkt auf deinem Startbildschirm.</p>
+            </div>
+          </div>
+          <div class="benefit">
+            <div class="benefit-icon">🖥️</div>
+            <div>
+              <strong>Vollbild ohne Browser</strong>
+              <p>Keine Tab-Leiste, keine URL-Zeile - nur das Spiel.</p>
+            </div>
+          </div>
+          <div class="benefit">
+            <div class="benefit-icon">✈️</div>
+            <div>
+              <strong>Offline spielbar</strong>
+              <p>Nach dem ersten Laden läuft das Spiel auch ohne Internet.</p>
+            </div>
+          </div>
+          <div class="benefit">
+            <div class="benefit-icon">⚡</div>
+            <div>
+              <strong>Schneller Start</strong>
+              <p>Antippen und sofort in der Tiefsee. Kein Browser-Warten.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="install-cta">
+          <button id="btn-install-2" class="play-btn play-btn-lg install-btn-large" hidden>
+            <span class="install-icon">⬇</span>
+            <span>Jetzt als App installieren</span>
+          </button>
+          <p class="install-note" id="install-note">Tipp: Wenn dein Browser es unterstützt, erscheint hier automatisch ein Installations-Button.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <h2>Bereit für die Tiefsee?</h2>
+        <a href="play.html" class="play-btn play-btn-lg">
+          <span class="play-icon">▶</span>
+          <span>Spiel starten</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="credits">
+        <div class="credits-line">
+          <span class="credits-dev">Developed by</span>
+          <span class="credits-name">Kay<span class="credits-dots">_____</span>Archon Mühlenbruch</span>
+        </div>
+        <div class="credits-line credits-for">
+          <span class="credits-dev">for the mighty</span>
+          <span class="credits-dots">.....</span>
+          <span class="credits-hero">Arthur</span>
+        </div>
+      </div>
+      <p class="footer-sub">Arthurs Bossfight · Ein Unterwasser-Flappy für Arthur</p>
+    </footer>
+  </main>
+
+  <!-- Aquarium-Ambient leise im Hintergrund -->
+  <audio id="ambient-audio" src="assets/game_music.mp3" loop preload="auto"></audio>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // --------- Bubbles + Particles ---------
+    const bubblesEl = document.getElementById('bubbles-container');
+    const particlesEl = document.getElementById('particles-container');
+
+    function spawnBubble() {
+      const el = document.createElement('span');
+      el.className = 'bubble';
+      const size = 6 + Math.random() * 22;
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.animationDuration = (7 + Math.random() * 8) + 's';
+      el.style.opacity = (0.2 + Math.random() * 0.5).toFixed(2);
+      bubblesEl.appendChild(el);
+      setTimeout(() => el.remove(), 16000);
+    }
+    function spawnParticle() {
+      const el = document.createElement('span');
+      el.className = 'particle';
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.top = Math.random() * 100 + 'vh';
+      el.style.animationDuration = (8 + Math.random() * 6) + 's';
+      particlesEl.appendChild(el);
+      setTimeout(() => el.remove(), 15000);
+    }
+    // Initial + Intervall
+    for (let i = 0; i < 12; i++) setTimeout(spawnBubble, i * 500);
+    for (let i = 0; i < 20; i++) setTimeout(spawnParticle, i * 400);
+    setInterval(spawnBubble, 700);
+    setInterval(spawnParticle, 500);
+
+    // --------- Aquarium-Musik ---------
+    const musicBtn = document.getElementById('btn-music');
+    const audio = document.getElementById('ambient-audio');
+    if (audio) audio.volume = 0.12;
+
+    let muted = false;
+    try { muted = localStorage.getItem('arthurs-landing-muted') === '1'; }
+    catch (e) {}
+    if (audio) audio.muted = muted;
+    if (musicBtn) {
+      musicBtn.classList.toggle('muted', muted);
+      musicBtn.innerHTML = muted ? '&#9834;' : '&#9835;';
+    }
+
+    function tryPlay() {
+      if (!audio || muted) return;
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    }
+    tryPlay();
+    ['pointerdown', 'keydown', 'touchstart'].forEach((ev) => {
+      window.addEventListener(ev, tryPlay, { passive: true });
+    });
+
+    if (musicBtn) {
+      musicBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        muted = !muted;
+        if (audio) {
+          audio.muted = muted;
+          if (!muted) tryPlay();
+        }
+        musicBtn.classList.toggle('muted', muted);
+        musicBtn.innerHTML = muted ? '&#9834;' : '&#9835;';
+        try { localStorage.setItem('arthurs-landing-muted', muted ? '1' : '0'); }
+        catch (err) {}
+      });
+    }
+
+    // --------- Service Worker ---------
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+
+    // --------- PWA-Install-Prompt (Android/Desktop) ---------
+    let deferredPrompt = null;
+    const installHint = document.getElementById('install-hint');
+    const btnInstall = document.getElementById('btn-install');
+    const btnInstall2 = document.getElementById('btn-install-2');
+    const installNote = document.getElementById('install-note');
+
+    // Plattform-Erkennung
+    const ua = navigator.userAgent || '';
+    const isIOS = /iPhone|iPad|iPod/i.test(ua) && !/CriOS|FxiOS|EdgiOS/i.test(ua);
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+                         window.navigator.standalone === true;
+
+    function showInstallButtons() {
+      if (installHint) installHint.hidden = false;
+      if (btnInstall2) btnInstall2.hidden = false;
+      if (installNote) installNote.hidden = true;
+    }
+    function hideInstallButtons() {
+      if (installHint) installHint.hidden = true;
+      if (btnInstall2) btnInstall2.hidden = true;
+    }
+
+    async function runInstall() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      try { await deferredPrompt.userChoice; } catch (e) {}
+      deferredPrompt = null;
+      hideInstallButtons();
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      showInstallButtons();
+    });
+
+    if (btnInstall) btnInstall.addEventListener('click', runInstall);
+    if (btnInstall2) btnInstall2.addEventListener('click', runInstall);
+
+    window.addEventListener('appinstalled', () => {
+      hideInstallButtons();
+      if (installNote) {
+        installNote.hidden = false;
+        installNote.textContent = 'Installiert! Du findest Arthur jetzt auf deinem Startbildschirm.';
+      }
+    });
+
+    // Spezial-Hinweis auf iOS: dort gibt's kein beforeinstallprompt, User muss Teilen -> Zum Home-Bildschirm nutzen
+    if (isIOS && !isStandalone && installNote) {
+      installNote.innerHTML = 'iOS: Teilen-Symbol <span style="font-weight:700;">&#x2B06;&#xFE0F;</span> unten in Safari antippen, dann <strong>"Zum Home-Bildschirm"</strong> wählen.';
+    }
+
+    if (isStandalone && installNote) {
+      installNote.textContent = 'Du spielst gerade in der installierten App.';
+      hideInstallButtons();
+    }
+
+    // --------- Smooth Scroll ---------
+    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

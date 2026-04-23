@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Arthurs Bossfight - Spielen</title>
+  <meta name="theme-color" content="#062c43" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Arthur" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="icon" type="image/x-icon" href="icons/favicon.ico" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas" width="400" height="600"></canvas>
+
+    <!-- Start-Menü -->
+    <div id="menu-start" class="overlay">
+      <div class="arthur-medallion" aria-label="Der echte Arthur">
+        <div class="medallion-glow"></div>
+        <img src="assets/arthur_real.jpg" alt="Arthur mit seinem Hund" class="medallion-photo" />
+        <div class="medallion-ring"></div>
+        <div class="medallion-bubbles">
+          <span class="bub b1"></span>
+          <span class="bub b2"></span>
+          <span class="bub b3"></span>
+        </div>
+        <div class="medallion-caption">Der echte Arthur</div>
+      </div>
+      <h1>Arthurs Bossfight</h1>
+      <p class="subtitle">Abgrund der Tiefsee - rette Sara!</p>
+
+      <button id="btn-story" class="primary-btn">Story-Modus</button>
+      <button id="btn-endless" class="primary-btn">Endlos-Modus</button>
+
+      <div class="difficulty-select" id="diff-section">
+        <label>Endlos-Schwierigkeit:</label>
+        <div class="difficulty-buttons">
+          <button class="diff-btn active" data-difficulty="easy">Leicht</button>
+          <button class="diff-btn" data-difficulty="normal">Normal</button>
+          <button class="diff-btn" data-difficulty="hard">Schwer</button>
+        </div>
+      </div>
+
+      <button id="btn-highscores" class="secondary-btn">Highscores</button>
+      <button id="btn-credits" class="secondary-btn">Credits</button>
+
+      <div class="controls-hint">
+        <p><strong>Steuerung:</strong></p>
+        <p>Leertaste / Klick / Tap zum Schwimmen</p>
+        <p>P zum Pausieren</p>
+      </div>
+    </div>
+
+    <!-- Pause-Menü -->
+    <div id="menu-pause" class="overlay hidden">
+      <h2>Pause</h2>
+      <button id="btn-resume" class="primary-btn">Weiter</button>
+      <button id="btn-quit" class="secondary-btn">Hauptmenü</button>
+    </div>
+
+    <!-- Game-Over-Menü -->
+    <div id="menu-gameover" class="overlay hidden">
+      <h2>Game Over wegen SAAD</h2>
+      <div class="score-summary">
+        <div class="score-row">
+          <span>Score:</span>
+          <span id="final-score">0</span>
+        </div>
+        <div class="score-row">
+          <span>Best:</span>
+          <span id="best-score">0</span>
+        </div>
+        <div id="new-record" class="new-record hidden">Neuer Rekord!</div>
+      </div>
+      <button id="btn-restart" class="primary-btn">Nochmal spielen</button>
+      <button id="btn-menu" class="secondary-btn">Hauptmenü</button>
+    </div>
+
+    <!-- Highscore-Menü -->
+    <div id="menu-highscores" class="overlay hidden">
+      <h2>Highscores</h2>
+      <div class="highscore-tabs">
+        <button class="hs-tab active" data-difficulty="easy">Leicht</button>
+        <button class="hs-tab" data-difficulty="normal">Normal</button>
+        <button class="hs-tab" data-difficulty="hard">Schwer</button>
+      </div>
+      <ol id="highscore-list" class="highscore-list"></ol>
+      <button id="btn-hs-back" class="secondary-btn">Zurück</button>
+    </div>
+
+    <!-- Credits-Menue -->
+    <div id="menu-credits" class="overlay hidden">
+      <h2>Credits</h2>
+      <div class="credits-box">
+        <div class="credits-line">
+          <span class="credits-dev">Developed by</span>
+          <div class="credits-name">Kay<span class="credits-dots">_____</span>Archon Mühlenbruch</div>
+        </div>
+        <div class="credits-line credits-for">
+          <span class="credits-dev">for the mighty</span>
+          <span class="credits-dots">.....</span>
+          <div class="credits-hero">Arthur</div>
+        </div>
+        <div class="credits-sub">Ein Unterwasser-Abenteuer</div>
+      </div>
+      <button id="btn-credits-back" class="secondary-btn">Zurück</button>
+    </div>
+
+    <!-- In-Game HUD -->
+    <div id="hud" class="hidden">
+      <div id="score-display">0</div>
+      <button id="btn-pause" class="icon-btn" aria-label="Pause">II</button>
+    </div>
+
+    <!-- Musik-Mute-Toggle (global) -->
+    <button id="btn-music" class="music-toggle" aria-label="Musik an/aus" title="Musik an/aus">&#9835;</button>
+
+    <!-- Menue-Musik -->
+    <audio id="menu-audio" src="assets/menu_music.mp3" loop preload="auto"></audio>
+    <!-- In-Game-Musik (Space Jazz) -->
+    <audio id="game-audio" src="assets/game_music.mp3" loop preload="auto"></audio>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/background.js"></script>
+  <script src="js/bird.js"></script>
+  <script src="js/pipe.js"></script>
+  <script src="js/pearl.js"></script>
+  <script src="js/enemy.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/cutscene.js"></script>
+  <script src="js/boss.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
